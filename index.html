@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cryonics Hub | Web, Android, Cybersecurity and Design</title>
+<meta name="description" content="Cryonics Hub is a technology and creative studio in Srinagar, Jammu & Kashmir, India. Web development, Android apps, cybersecurity, motion graphics and graphic design.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+.site{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#0f1c2e;background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+.site *{box-sizing:border-box;margin:0;padding:0}
+.site a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{scroll-margin-top:64px}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,22,43,.97);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:18px}
+.brand svg{width:26px;height:26px;color:#22c1e6}
+.brand img{height:180px;width:auto;display:block}
+.foot img{height:102px;width:auto;vertical-align:middle;margin-right:8px}
+.brand b{color:#22c1e6}
+.links{display:flex;align-items:center;gap:28px}
+.links a{color:#c5d3e3;font-size:15px;font-weight:500}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn-primary{background:#22c1e6;color:#04121f}
+.btn-primary:hover{background:#4dd2f0}
+.btn-ghost{border-color:rgba(255,255,255,.28);color:#fff}
+.btn-ghost:hover{border-color:#22c1e6;color:#22c1e6}
+.links a.btn{padding:9px 16px;color:#04121f}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:8px}
+.burger svg{width:26px;height:26px;display:block}
+
+/* Hero */
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,193,230,.22),transparent 60%),linear-gradient(180deg,#07162b,#0b2038);color:#fff;padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#22c1e6;border:1px solid rgba(34,193,230,.35);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#22c1e6}
+.hero p{color:#b8c7d9;font-size:17px;margin:18px 0 28px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#0f2b4a,#0a1b31);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8aa0b8;font-size:14px;gap:6px;text-align:center;padding:16px}
+.video-ph svg{width:44px;height:44px;color:#22c1e6;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.sound{position:absolute;left:14px;bottom:14px;background:rgba(4,18,31,.78);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 16px;font:600 13px 'Inter',sans-serif;cursor:pointer}
+.sound:hover{border-color:#22c1e6;color:#22c1e6}
+
+/* Sections */
+.sec{padding:80px 0}
+.alt{background:#f5f8fc}
+.head{max-width:640px;margin-bottom:40px}
+.kicker{color:#0e9cc0;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.head h2{font-size:clamp(26px,3.5vw,36px);line-height:1.2;letter-spacing:-.01em;margin:8px 0 12px}
+.head p{color:#5b6b80}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid #e3eaf2;border-radius:14px;padding:26px;transition:.2s}
+.card:hover{border-color:#22c1e6;transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(14,60,100,.35)}
+.ico{width:46px;height:46px;border-radius:12px;background:#e8f8fc;color:#0e9cc0;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:#5b6b80;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:1px solid #d8e2ee;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;color:#17304d}
+
+/* About */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.founder{background:linear-gradient(160deg,#07162b,#0f2b4a);color:#fff;border-radius:18px;padding:36px 28px;text-align:center}
+.avatar{width:92px;height:92px;border-radius:50%;background:#22c1e6;color:#04121f;font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.founder h3{font-size:22px}
+.founder span{display:block;color:#22c1e6;font-weight:600;font-size:14px;margin-top:4px}
+.founder small{display:block;color:#9fb2c8;margin-top:10px;font-size:13px}
+.about-txt p{color:#5b6b80;margin-bottom:14px}
+.points{list-style:none;margin-top:18px;display:grid;gap:10px}
+.points li{padding-left:28px;position:relative;font-weight:500}
+.points li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid #0e9cc0;border-bottom:2.5px solid #0e9cc0;transform:rotate(-45deg)}
+
+/* Contact */
+.contact{background:linear-gradient(180deg,#07162b,#0b2038);color:#fff}
+.contact .kicker{color:#22c1e6}
+.contact .head p{color:#b8c7d9}
+.contact .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+.contact .card h3{font-size:14px;color:#9fb2c8;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.contact .card p,.contact .card a.big{color:#fff;font-size:19px;font-weight:700;display:block}
+.contact .card a.big:hover{color:#22c1e6}
+.contact .ico{background:rgba(34,193,230,.14);color:#22c1e6}
+.contact .cta{margin-top:28px}
+
+/* Footer */
+.foot{background:#04101f;color:#8aa0b8;font-size:14px;padding:22px 0}
+.foot-in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero-grid,.about{grid-template-columns:1fr}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:48px 0 56px}
+}
+@media(max-width:760px){
+  .burger{display:block}
+  .links{display:none;position:absolute;top:64px;left:-20px;right:-20px;flex-direction:column;align-items:stretch;gap:0;background:#07162b;padding:8px 20px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .links.open{display:flex}
+  .links a{padding:12px 0;font-size:16px}
+  .links a.btn{margin-top:8px;padding:12px}
+}
+@media(max-width:560px){
+  .grid3{grid-template-columns:1fr}
+  .sec{padding:56px 0}
+  .cta .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="site" id="home">
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#home" class="brand">
+  <img src="assets/logo.png" alt="Cryonics Hub logo">
+  
+</a>
+      <button class="burger" id="burger" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="links" id="links">
+        <a href="#services">Services</a>
+        <a href="#tech">Technologies</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn btn-primary">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Software &middot; Security &middot; Design</span>
+        <h1>We build, secure and design your <em>digital presence</em>.</h1>
+        <p>Cryonics Hub is a technology and creative studio from Srinagar, Kashmir. Websites, Android apps, cybersecurity, motion graphics and graphic design, all under one roof.</p>
+        <div class="cta">
+          <a href="#contact" class="btn btn-primary">Start a Project</a>
+          <a href="#services" class="btn btn-ghost">Our Services</a>
+        </div>
+      </div>
+      <div class="video">
+        <div class="video-ph">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
+          <strong>Intro video</strong>
+        </div>
+        <video id="intro" src="assets/intro.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <button class="sound" id="sound" type="button">Play with sound</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">What we do</span>
+        <h2>Services built around your business</h2>
+        <p>From the first line of code to the final frame of animation, we handle the full digital journey.</p>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><h3>Web Development</h3><p>Fast, responsive websites and web apps built with JavaScript, React, HTML5, CSS and Tailwind.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Android App Development</h3><p>Reliable, smooth Android apps designed around your users and ready for the Play Store.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div><h3>Python Development</h3><p>Backends, scripts and automation that save time and keep your systems running.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Cybersecurity</h3><p>Security checks and hardening to protect your websites, apps and data from threats.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg></div><h3>Motion Graphics</h3><p>Animated intros, promos and explainer videos that make your brand move.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg></div><h3>Graphic Design</h3><p>Logos, brand identity and social media creatives with a clean, professional look.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="tech">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Technologies</span>
+        <h2>The tools we work with</h2>
+        <p>A modern, proven stack for building products that last.</p>
+      </div>
+      <div class="chips">
+        <span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">React</span><span class="chip">HTML5</span><span class="chip">CSS</span><span class="chip">Tailwind CSS</span><span class="chip">Android</span><span class="chip">Cybersecurity</span><span class="chip">Motion Graphics</span><span class="chip">Graphic Design</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div class="founder">
+        <div class="avatar">TB</div>
+        <h3>Tuffail Bhat</h3>
+        <span>Founder, Cryonics Hub</span>
+        <small>Also known as Tuffi</small>
+      </div>
+      <div class="about-txt">
+        <div class="head" style="margin-bottom:18px">
+          <span class="kicker">About us</span>
+          <h2>Led by a developer who also designs and secures</h2>
+        </div>
+        <p>Cryonics Hub was founded by Tuffail Bhat, known as Tuffi, a programmer working across JavaScript, Python, React and Android, with hands-on experience in cybersecurity.</p>
+        <p>Together with motion graphics and graphic design, that means one team can plan, build, protect and present your product.</p>
+        <ul class="points">
+          <li>Clean, maintainable code</li>
+          <li>Security considered from day one</li>
+          <li>Mobile-first, professional design</li>
+          <li>Available to clients in India and the United States</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Contact</span>
+        <h2>Let's talk about your project</h2>
+        <p>Call or message us on either number. We will get back to you quickly.</p>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><h3>India</h3><a class="big" href="tel:+919541417719">+91 95414 17719</a></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><h3>United States</h3><a class="big" href="tel:+17754032628">+1 (775) 403-2628</a></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Office</h3><p>Srinagar, Jammu &amp; Kashmir, India</p></div>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="tel:+919541417719">Call India</a>
+        <a class="btn btn-ghost" href="tel:+17754032628">Call US</a>
+        <a class="btn btn-ghost" href="https://wa.me/919541417719" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span><img src="assets/logo.png" alt="">&copy; <span id="yr"></span> Cryonics Hub. All rights reserved.</span>
+      <span>Srinagar, Jammu &amp; Kashmir, India</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  // Mobile menu
+  var b=document.getElementById('burger'),l=document.getElementById('links');
+  b.addEventListener('click',function(){l.classList.toggle('open')});
+  l.addEventListener('click',function(e){if(e.target.tagName==='A')l.classList.remove('open')});
+
+  // Intro video: autoplays muted, button restarts it with sound
+  var v=document.getElementById('intro'),s=document.getElementById('sound');
+  v.addEventListener('error',function(){v.style.display='none';s.style.display='none'});
+  s.addEventListener('click',function(){
+    if(v.muted){v.muted=false;v.loop=false;v.currentTime=0;v.play();s.textContent='Mute'}
+    else{v.muted=true;v.loop=true;s.textContent='Play with sound'}
+  });
+  v.addEventListener('ended',function(){v.muted=true;v.loop=true;v.play();s.textContent='Play with sound'});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
